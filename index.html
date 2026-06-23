@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>装修需求方案 · 极简奶油风</title>
+<style>
+  :root {
+    --bg: oklch(0.975 0.012 70);
+    --bg-card: oklch(1 0 0);
+    --accent-50: oklch(0.96 0.018 50);
+    --accent-100: oklch(0.91 0.035 48);
+    --accent-200: oklch(0.85 0.055 45);
+    --accent-300: oklch(0.76 0.07 42);
+    --accent-400: oklch(0.65 0.09 38);
+    --accent-500: oklch(0.54 0.095 35);
+    --accent-600: oklch(0.44 0.085 32);
+    --accent-700: oklch(0.35 0.07 30);
+    --accent-800: oklch(0.26 0.05 28);
+    --text-primary: oklch(0.18 0.015 50);
+    --text-secondary: oklch(0.36 0.02 48);
+    --text-tertiary: oklch(0.50 0.018 45);
+    --border: oklch(0.88 0.025 60);
+    --shadow-sm: 0 1px 3px oklch(0.2 0.015 40 / 0.07), 0 1px 2px oklch(0.2 0.015 40 / 0.04);
+    --shadow-md: 0 4px 16px oklch(0.2 0.015 40 / 0.09), 0 2px 4px oklch(0.2 0.015 40 / 0.05);
+    --shadow-lg: 0 8px 30px oklch(0.2 0.015 40 / 0.12), 0 3px 8px oklch(0.2 0.015 40 / 0.06);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --nav-h: 56px;
+    --gap: clamp(16px, 3vw, 28px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+  body {
+    font-family: "PingFang SC", "PingFang HK", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text-primary); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Nav */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+    background: oklch(1 0 0 / 0.88); backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid var(--border); z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(4px, 1.5vw, 14px); padding: 0 clamp(8px, 3vw, 32px);
+    overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-size: 12.5px; font-weight: 500; color: var(--text-tertiary);
+    text-decoration: none; white-space: nowrap; padding: 5px 12px;
+    border-radius: 18px; transition: all 0.22s ease; letter-spacing: 0.01em;
+  }
+  .nav a:hover { color: var(--accent-600); background: var(--accent-100); }
+  .nav a.active { color: var(--accent-600); background: var(--accent-200); font-weight: 600; }
+
+  .main {
+    margin-top: var(--nav-h);
+    padding: clamp(20px, 4vw, 48px) clamp(16px, 5vw, 60px) 60px;
+    max-width: 1300px; margin-left: auto; margin-right: auto;
+  }
+
+  /* Hero */
+  .hero { text-align: center; padding: clamp(28px, 5vw, 56px) 0 clamp(20px, 4vw, 40px); }
+  .hero .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent-500); background: var(--accent-100);
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 700; letter-spacing: -0.02em; color: var(--accent-800); margin-bottom: 8px; }
+  .hero .subtitle { font-size: clamp(15px, 2.2vw, 18px); color: var(--text-secondary); font-weight: 400; }
+
+  /* Sections */
+  .section { margin-top: clamp(32px, 5vw, 56px); }
+  .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: clamp(16px, 3vw, 24px); }
+  .section-header .num { font-size: 13px; font-weight: 700; color: var(--accent-500); letter-spacing: 0.04em; }
+  .section-header h2 { font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: var(--accent-800); letter-spacing: -0.01em; }
+  .section-header .line { flex: 1; height: 1px; background: var(--accent-200); margin-left: 8px; align-self: center; }
+
+  /* Info grid */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gap); }
+  .info-card {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    padding: clamp(16px, 3vw, 24px); box-shadow: var(--shadow-sm);
+    text-align: center; border: 1px solid var(--border);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .info-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .info-card .value { font-size: clamp(22px, 3.5vw, 32px); font-weight: 700; color: var(--accent-600); letter-spacing: -0.02em; }
+  .info-card .label { font-size: 13px; color: var(--text-tertiary); margin-top: 4px; font-weight: 500; }
+
+  /* Budget bar */
+  .budget-bar {
+    margin-top: var(--gap); background: var(--bg-card);
+    border-radius: var(--radius-md); padding: 20px 24px;
+    box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  }
+  .budget-bar .budget-header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .budget-bar .budget-label { font-size: 14px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+  .budget-bar .budget-range { font-size: 13px; color: var(--text-tertiary); font-weight: 500; white-space: nowrap; margin-left: auto; }
+  .budget-bar .budget-track-stacked { display: flex; height: 22px; border-radius: 11px; overflow: hidden; background: var(--accent-100); }
+  .budget-bar .budget-segment { height: 100%; transition: width 1.2s cubic-bezier(0.22, 0.61, 0.36, 1); display: flex; align-items: center; justify-content: center; }
+  .budget-bar .budget-segment.appliance { background: oklch(0.72 0.10 35); }
+  .budget-bar .budget-segment.renovation { background: linear-gradient(90deg, var(--accent-400), var(--accent-600)); }
+  .budget-bar .budget-segment.remaining { background: var(--accent-100); }
+  .budget-bar .budget-segment-text { font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  .budget-bar .budget-legend {
+    display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; font-size: 12px; color: var(--text-secondary); font-weight: 500;
+  }
+  .budget-bar .budget-legend-item { display: flex; align-items: center; gap: 6px; }
+  .budget-bar .budget-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .budget-bar .budget-legend-dot.appliance { background: oklch(0.72 0.10 35); }
+  .budget-bar .budget-legend-dot.renovation { background: var(--accent-500); }
+  .budget-bar .budget-legend-dot.remaining { background: var(--accent-100); border: 1px solid var(--accent-200); }
+  .budget-bar .budget-legend-value { font-weight: 600; color: var(--text-primary); }
+
+  /* Tags */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag-item {
+    font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 20px;
+    border: 1px solid var(--accent-200); color: var(--accent-600); background: var(--bg-card);
+    transition: all 0.2s ease;
+  }
+  .tag-item.forbidden { border-color: oklch(0.88 0.04 15); color: oklch(0.48 0.07 15); background: oklch(0.97 0.008 10); }
+  .tag-item.forbidden::before { content: "✕ "; font-size: 11px; font-weight: 700; }
+
+  /* Image gallery strip */
+  .img-strip {
+    margin-top: 14px;
+    display: flex; gap: 10px; overflow-x: auto;
+    padding-bottom: 8px; scroll-snap-type: x mandatory;
+    -ms-overflow-style: none; scrollbar-width: none;
+  }
+  .img-strip::-webkit-scrollbar { display: none; }
+  .img-strip img {
+    height: clamp(140px, 18vw, 200px); border-radius: var(--radius-sm);
+    object-fit: cover; cursor: pointer; flex-shrink: 0;
+    box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease; scroll-snap-align: start;
+  }
+  .img-strip img:hover { transform: scale(1.03); box-shadow: var(--shadow-md); }
+
+  /* Room cards */
+  .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--gap); }
+  .room-card {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .room-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .room-card-header { padding: clamp(16px, 3vw, 22px) clamp(16px, 3vw, 22px) 10px; border-bottom: 1px solid var(--accent-100); }
+  .room-card-header .icon { font-size: 28px; margin-bottom: 6px; }
+  .room-card-header h3 { font-size: clamp(17px, 2.5vw, 20px); font-weight: 700; color: var(--accent-700); letter-spacing: -0.01em; }
+  .room-card-body { padding: clamp(12px, 2vw, 18px) clamp(16px, 3vw, 22px) clamp(16px, 3vw, 22px); flex: 1; }
+  .room-card-body ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .room-card-body li { font-size: 13px; color: var(--text-secondary); padding-left: 18px; position: relative; line-height: 1.5; }
+  .room-card-body li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; background: var(--accent-400); border-radius: 50%; }
+  .room-card-body li.highlight { font-weight: 600; color: var(--accent-600); }
+  .room-card-body li.highlight::before { background: var(--accent-500); width: 8px; height: 8px; top: 5px; }
+
+  /* Checklist */
+  .checklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .check-item {
+    display: flex; align-items: center; gap: 10px; background: var(--bg-card);
+    padding: 12px 16px; border-radius: var(--radius-sm); font-size: 14px;
+    font-weight: 500; color: var(--text-primary); border: 1px solid var(--border);
+    transition: all 0.2s ease;
+  }
+  .check-item:hover { border-color: var(--accent-300); box-shadow: var(--shadow-sm); }
+  .check-item .idx { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-100); color: var(--accent-600); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* Appliances */
+  .appliance-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .appliance-item {
+    display: flex; align-items: center; gap: 8px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 12px 18px; font-size: 14px; font-weight: 600;
+    color: var(--text-primary); transition: all 0.2s ease;
+  }
+  .appliance-item:hover { border-color: var(--accent-300); background: var(--bg); }
+  .appliance-item .emoji { font-size: 20px; }
+
+  /* Appliance table */
+  .appliance-table-wrap {
+    overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none;
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+    border: 1px solid var(--border); background: var(--bg-card);
+  }
+  .appliance-table-wrap::-webkit-scrollbar { display: none; }
+  .appliance-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    min-width: 700px;
+  }
+  .appliance-table thead th {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--accent-100); color: var(--accent-700);
+    font-weight: 700; font-size: 12.5px; letter-spacing: 0.03em;
+    text-transform: uppercase; padding: 14px 16px; text-align: left;
+    white-space: nowrap;
+  }
+  .appliance-table thead th:last-child { text-align: right; }
+  .appliance-table tbody td {
+    padding: 12px 16px; border-bottom: 1px solid var(--accent-50);
+    color: var(--text-secondary); vertical-align: top; line-height: 1.5;
+  }
+  .appliance-table tbody td:last-child { text-align: right; font-weight: 600; color: var(--accent-600); }
+  .appliance-table tbody tr:last-child td { border-bottom: none; }
+  .appliance-table tbody tr:hover { background: var(--accent-50); }
+  .appliance-table .cat-cell {
+    font-weight: 600; color: var(--text-primary); white-space: nowrap;
+  }
+  .appliance-table .model-cell { color: var(--text-secondary); font-size: 12.5px; }
+
+  .appliance-total {
+    margin-top: var(--gap); display: flex; flex-wrap: wrap; gap: var(--gap);
+  }
+  .appliance-total-card {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    padding: 20px 24px; box-shadow: var(--shadow-sm);
+    border: 2px solid var(--accent-400); text-align: center;
+    flex: 1; min-width: 180px;
+  }
+  .appliance-total-card .total-value {
+    font-size: clamp(22px, 3.5vw, 32px); font-weight: 700;
+    color: var(--accent-600); letter-spacing: -0.02em;
+  }
+  .appliance-total-card .total-label { font-size: 13px; color: var(--text-tertiary); margin-top: 4px; font-weight: 500; }
+  .appliance-total-card.remain { border-color: var(--accent-200); }
+  .appliance-total-card.remain .total-value { color: var(--accent-700); }
+
+  /* Wishes */
+  .wish-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gap); }
+  .wish-card {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    padding: clamp(18px, 3vw, 26px); border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm); text-align: center;
+  }
+  .wish-card .wish-emoji { font-size: 36px; margin-bottom: 10px; }
+  .wish-card p { font-size: 15px; font-weight: 600; color: var(--accent-700); line-height: 1.5; }
+
+  /* Full gallery grid */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
+    margin-top: 14px;
+  }
+  .gallery-grid img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-sm);
+    cursor: pointer; border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .gallery-grid img:hover { transform: scale(1.04); box-shadow: var(--shadow-md); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: oklch(0.15 0.012 40 / 0.92); z-index: 9999;
+    align-items: center; justify-content: center; flex-direction: column;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 82vh; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); object-fit: contain; }
+  .lightbox .close {
+    position: absolute; top: 24px; right: 28px; width: 40px; height: 40px;
+    border-radius: 50%; background: oklch(1 0 0 / 0.15); border: none; color: #fff;
+    font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox .close:hover { background: oklch(1 0 0 / 0.3); }
+  .lightbox .caption { color: oklch(1 0 0 / 0.7); font-size: 13px; margin-top: 12px; }
+  .lightbox .nav-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 50%;
+    background: oklch(1 0 0 / 0.12); border: none; color: #fff;
+    font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox .nav-btn:hover { background: oklch(1 0 0 / 0.28); }
+  .lightbox .nav-btn.prev { left: 16px; }
+  .lightbox .nav-btn.next { right: 16px; }
+
+  /* Footer */
+  .footer { margin-top: clamp(36px, 6vw, 64px); text-align: center; padding: 24px 0; border-top: 1px solid var(--accent-100); }
+  .footer .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin-bottom: 12px; }
+  .footer .stat { font-size: 13px; color: var(--text-tertiary); }
+  .footer .stat strong { color: var(--accent-600); font-size: 15px; }
+  .footer .note { font-size: 12px; color: var(--text-tertiary); opacity: 0.7; }
+
+  .section-divider { margin: clamp(24px, 4vw, 40px) 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-200), transparent); }
+
+  .gallery-label { font-size: 12px; color: var(--text-tertiary); font-weight: 500; margin-bottom: 4px; letter-spacing: 0.03em; text-transform: uppercase; }
+
+  @media (max-width: 640px) {
+    .room-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+    .checklist { grid-template-columns: 1fr; }
+    .budget-bar { flex-direction: column; align-items: flex-start; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .img-strip img { height: clamp(110px, 28vw, 150px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#overview" class="active">总览</a>
+  <a href="#style">风格</a>
+  <a href="#forbidden">禁区</a>
+  <a href="#checklist">整体需求</a>
+  <a href="#rooms">空间</a>
+  <a href="#appliances">家电</a>
+  <a href="#wishes">期望</a>
+  <a href="#gallery">全部参考图</a>
+</nav>
+
+<main class="main">
+
+  <!-- HERO -->
+  <section id="overview" class="hero">
+    <span class="tag">Interior Design Proposal</span>
+    <h1>装修需求方案</h1>
+    <p class="subtitle">极简奶油风 · 轻法式点缀 · 温馨明亮的家</p>
+  </section>
+
+  <!-- INFO -->
+  <div class="info-grid">
+    <div class="info-card"><div class="value">2人</div><div class="label">常住人口</div></div>
+    <div class="info-card"><div class="value">140㎡</div><div class="label">建筑面积</div></div>
+    <div class="info-card"><div class="value">105㎡</div><div class="label">套内面积</div></div>
+    <div class="info-card"><div class="value">25-28万</div><div class="label">装修预算</div></div>
+    <div class="info-card"><div class="value">3合1</div><div class="label">风格融合</div></div>
+    <div class="info-card"><div class="value">无主次</div><div class="label">卧室分配</div></div>
+  </div>
+
+  <div class="budget-bar">
+    <div class="budget-header">
+      <span class="budget-label">预算进度示意（28万上限）</span>
+      <span class="budget-range">目标 25万 / 红线 28万</span>
+    </div>
+    <div class="budget-track-stacked">
+      <div class="budget-segment appliance" style="width:0%"><span class="budget-segment-text">电器 ¥20,352</span></div>
+      <div class="budget-segment renovation" style="width:0%"><span class="budget-segment-text">硬装+软装 ¥229,648</span></div>
+      <div class="budget-segment remaining" style="width:0%"></div>
+    </div>
+    <div class="budget-legend">
+      <div class="budget-legend-item"><span class="budget-legend-dot appliance"></span>电器 <span class="budget-legend-value">¥20,352</span></div>
+      <div class="budget-legend-item"><span class="budget-legend-dot renovation"></span>硬装+软装 <span class="budget-legend-value">¥229,648</span></div>
+      <div class="budget-legend-item"><span class="budget-legend-dot remaining"></span>余量 <span class="budget-legend-value">¥30,000</span></div>
+    </div>
+  </div>
+
+  <!-- STYLE -->
+  <section id="style" class="section">
+    <div class="section-header"><span class="num">01</span><h2>风格偏好</h2><span class="line"></span></div>
+    <div class="tag-cloud">
+      <span class="tag-item">极简奶油风（主调）</span><span class="tag-item">轻法式点缀</span>
+      <span class="tag-item">韩系软装 · 淡蓝 + 淡黄</span><span class="tag-item">圆弧造型 · 无尖角</span>
+      <span class="tag-item">温馨明亮灯光</span><span class="tag-item">奶油色柜体</span>
+      <span class="tag-item">蓝色仅限软装</span><span class="tag-item">门不要蓝色</span>
+      <span class="tag-item">色温不过黄</span><span class="tag-item">不要原木要素过多</span>
+    </div>
+    <p class="gallery-label" style="margin-top:16px">风格参考图</p>
+    <div class="img-strip">
+      <img src="ppt_images/slide_04_01.jpeg" alt="风格参考 04-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_04_02.jpeg" alt="风格参考 04-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_04_03.jpeg" alt="风格参考 04-3" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_05_01.jpeg" alt="风格参考 05-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_05_02.jpeg" alt="风格参考 05-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_06_01.jpeg" alt="风格参考 06-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_06_02.jpeg" alt="风格参考 06-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_07_01.jpeg" alt="风格参考 07-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_07_02.jpeg" alt="风格参考 07-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_08_01.jpeg" alt="风格参考 08-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_08_02.jpeg" alt="风格参考 08-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_09_01.jpeg" alt="风格参考 09-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_09_02.jpeg" alt="风格参考 09-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_10_01.png" alt="风格参考 10-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_10_02.png" alt="风格参考 10-2" loading="lazy" onclick="openLightbox(this)">
+    </div>
+  </section>
+
+  <!-- FORBIDDEN -->
+  <section id="forbidden" class="section">
+    <div class="section-header"><span class="num">02</span><h2>禁区 · 绝不出现</h2><span class="line"></span></div>
+    <div class="tag-cloud">
+      <span class="tag-item forbidden">黑色家具 / 黑色元素</span>
+      <span class="tag-item forbidden">复杂墙面装饰（石膏线等）</span>
+      <span class="tag-item forbidden">绿植（怕虫子，可鲜花）</span>
+      <span class="tag-item forbidden">拥挤、压抑、乱</span>
+      <span class="tag-item forbidden">护墙板</span>
+      <span class="tag-item forbidden">全屋定制固定式换鞋凳</span>
+      <span class="tag-item forbidden">奶油中古风格</span>
+      <span class="tag-item forbidden">原木撞色</span>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- CHECKLIST -->
+  <section id="checklist" class="section">
+    <div class="section-header"><span class="num">03</span><h2>整体需求清单</h2><span class="line"></span></div>
+    <div class="checklist">
+      <div class="check-item"><span class="idx">1</span>全屋 WiFi 覆盖</div>
+      <div class="check-item"><span class="idx">2</span>打造小型"800库"杂物间</div>
+      <div class="check-item"><span class="idx">3</span>厨卫换门 + 柜子门</div>
+      <div class="check-item"><span class="idx">4</span>整屋安装纱窗</div>
+      <div class="check-item"><span class="idx">5</span>客厅 / 阳台预留扫地机器人位</div>
+      <div class="check-item"><span class="idx">6</span>排查结构裂痕 + 厨卫隐患</div>
+      <div class="check-item"><span class="idx">7</span>灯光设计：温馨明亮</div>
+      <div class="check-item"><span class="idx">8</span>吊顶性价比改造</div>
+      <div class="check-item"><span class="idx">9</span>冰箱放厨房，不放客厅</div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ROOMS -->
+  <section id="rooms" class="section">
+    <div class="section-header"><span class="num">04</span><h2>8 大空间需求</h2><span class="line"></span></div>
+    <div class="room-grid">
+
+      <!-- 入户玄关 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">🚪</div><h3>入户玄关</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">全身镜 ×1</li>
+            <li class="highlight">充足储鞋空间（大鞋小鞋分区）</li>
+            <li>应季鞋放玄关，换季鞋放其他区域</li>
+            <li>坐着换鞋区（❌ 不用全屋定制固定式）</li>
+            <li>常穿鞋快速换鞋区 · 保持整洁</li>
+            <li>卡、包包、雨伞等出门小物收纳</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_11_01.jpeg" alt="玄关参考 11-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_11_02.jpeg" alt="玄关参考 11-2" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_12.jpeg" alt="玄关参考 12" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 餐厅廊道 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">🍽️</div><h3>餐厅 & 廊道</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">餐边柜：奶油色 + 圆弧造型</li>
+            <li>留一格开放区 → 饮水机 + 杯子</li>
+            <li>电表箱：薄餐边储物柜或挂画遮蔽</li>
+            <li>岛台式长桌（餐厅面积可能偏小需评估）</li>
+            <li>常驻椅子 4 把 · 平时 2 人，需容纳聚餐</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_18_01.jpeg" alt="餐厅参考 18-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_18_02.jpeg" alt="餐厅参考 18-2" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_20_01.jpeg" alt="餐厅参考 20-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_20_02.jpeg" alt="餐厅参考 20-2" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_20_03.jpeg" alt="餐厅参考 20-3" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 客厅 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">🛋️</div><h3>客厅</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">次净衣区：衣服不堆沙发，专门挂放</li>
+            <li>舒适沙发 + 茶几</li>
+            <li>电视方案待定：内嵌 / 背景墙 / 定制柜 / 韩系成品金属柜</li>
+            <li>地垫（前期氛围用，后期撤掉）</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_21_01.jpeg" alt="客厅参考 21-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_21_02.jpeg" alt="客厅参考 21-2" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_21_03.jpeg" alt="客厅参考 21-3" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_23.png" alt="客厅参考 23" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 厨房 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">🔪</div><h3>厨房</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">换厨房门，遮住内部（不改动，风格不搭）</li>
+            <li>灶台下消毒柜拆掉 → 与碗柜合并为长方形碗柜</li>
+            <li>灶台上方柜子评估造价是否更换</li>
+            <li>墙上多打架子放调料厨具，台面尽量空旷</li>
+            <li>冰箱放厨房</li>
+            <li>微波炉竖放靠突出墙板，小角落放另一小电器</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_24_01.jpeg" alt="厨房参考 24-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_24_02.png" alt="厨房参考 24-2" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_24_03.png" alt="厨房参考 24-3" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 阳台 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">☀️</div><h3>阳台</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">一分为二：部分包进次卧 + 部分包进客厅</li>
+            <li><strong>包进客厅阳台三区规划：</strong></li>
+            <li>① 近次卧侧 → 洗衣晾晒区（洗烘机下 + 横向晾衣上 + 留窗通风）</li>
+            <li>② 中间 → 融入客厅</li>
+            <li>③ 空调外机处 → 打柜子兼晾衣区（留窗通风）</li>
+            <li>阳台墙面做好防水防起泡</li>
+            <li>中央空调外机噪音大，需包裹处理</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_25_01.png" alt="阳台参考 25-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_25_02.png" alt="阳台参考 25-2" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_25_03.jpeg" alt="阳台参考 25-3" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_26_01.jpeg" alt="阳台参考 26-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_26_02.jpeg" alt="阳台参考 26-2" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 衣帽电竞房 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">🎮</div><h3>衣帽电竞房</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">储物：评估 L 型整墙柜还是只做一面（担心拥挤）</li>
+            <li>全身镜（可隐藏）</li>
+            <li>"躺平区"：小沙发，女主看剧 + 男主打游戏，互相陪伴</li>
+            <li>电竞展示区：成品柜展示乐高 + 盲盒</li>
+            <li>电竞桌：极简风，右靠墙，左腿可跷桌上（定制或成品）</li>
+            <li>衣柜：过季衣物 + 包包、帽子、围巾等配饰</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_28.png" alt="电竞房参考 28" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_29.jpeg" alt="电竞房参考 29" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 主卧 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">🛏️</div><h3>主卧</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">全身镜（可隐藏）· 柜子：圆弧造型</li>
+            <li><strong>精细衣柜分区：</strong>长衣区 + 短衣区分设</li>
+            <li>抽屉：内衣区 · 内裤区 · 袜子区（厚/薄分开）· 乳贴小吊带区 · 围巾区</li>
+            <li>次净衣区：直接搭挂，不用衣架（懒人友好）</li>
+            <li>四件套 / 被子区</li>
+            <li>斗柜：上方装饰画，抽屉放贵重品 + 化妆品 + 护肤品</li>
+            <li>飘窗可不做功能性设计 · 预留投影位</li>
+            <li>床 1.8m 甚至 2m · ❌ 不要护墙板</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_31.png" alt="主卧参考 31" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_32_01.jpeg" alt="主卧参考 32-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_32_02.jpeg" alt="主卧参考 32-2" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 次卧 -->
+      <div class="room-card">
+        <div class="room-card-header"><div class="icon">🌿</div><h3>次卧</h3></div>
+        <div class="room-card-body">
+          <ul>
+            <li class="highlight">床 1.5m</li>
+            <li>打柜子（不需要全身镜）</li>
+            <li>包进阳台区域：打柜子或做 800 库</li>
+            <li>阳台休闲区：按摩椅 / 沙发椅，晒太阳休闲</li>
+          </ul>
+          <p class="gallery-label" style="margin-top:12px">参考图</p>
+          <div class="img-strip">
+            <img src="ppt_images/slide_34.png" alt="次卧参考 34" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_35_01.jpeg" alt="次卧参考 35-1" loading="lazy" onclick="openLightbox(this)">
+            <img src="ppt_images/slide_35_02.jpeg" alt="次卧参考 35-2" loading="lazy" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- APPLIANCES -->
+  <section id="appliances" class="section">
+    <div class="section-header"><span class="num">05</span><h2>电器清单</h2><span class="line"></span></div>
+    <div class="appliance-table-wrap">
+      <table class="appliance-table">
+        <thead>
+          <tr>
+            <th>品类</th>
+            <th>价格区间</th>
+            <th>推荐型号</th>
+            <th>参考价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cat-cell">🧊 冰箱（嵌入式）</td>
+            <td>4,000–7,000</td>
+            <td class="model-cell">海尔 BCD-510WGHFD59S9U1（510L 零嵌法式）</td>
+            <td>4,399</td>
+          </tr>
+          <tr>
+            <td class="cat-cell">💧 管线机（壁挂）</td>
+            <td>600–1,300</td>
+            <td class="model-cell">米家 MG3-A 壁挂管线机</td>
+            <td>956</td>
+          </tr>
+          <tr>
+            <td class="cat-cell">📡 微波炉</td>
+            <td>300–700</td>
+            <td class="model-cell">美的 小滋味 M2H1 变频微波炉</td>
+            <td>369</td>
+          </tr>
+          <tr>
+            <td class="cat-cell">👕 洗烘套装</td>
+            <td>5,500–9,000</td>
+            <td class="model-cell">小天鹅 小乌梅 2.0 洗烘套装</td>
+            <td>6,500</td>
+          </tr>
+          <tr>
+            <td class="cat-cell">🚽 智能马桶</td>
+            <td>1,500–3,500</td>
+            <td class="model-cell">浪鲸 ICO508 智联款</td>
+            <td>3,000</td>
+          </tr>
+          <tr>
+            <td class="cat-cell">🛀 浴霸</td>
+            <td>400–900</td>
+            <td class="model-cell">米家 智能浴霸 N1</td>
+            <td>455</td>
+          </tr>
+          <tr>
+            <td class="cat-cell">📺 电视机</td>
+            <td>4,000–5,000</td>
+            <td class="model-cell">TCL 85T5M（85英寸 QD Mini LED）</td>
+            <td>4,673</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="appliance-total">
+      <div class="appliance-total-card">
+        <div class="total-value">¥20,352</div>
+        <div class="total-label">电器合计</div>
+      </div>
+      <div class="appliance-total-card remain">
+        <div class="total-value">¥229,648</div>
+        <div class="total-label">剩余预算（25万）</div>
+      </div>
+      <div class="appliance-total-card remain">
+        <div class="total-value">¥259,648</div>
+        <div class="total-label">剩余预算（28万）</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- WISHES -->
+  <section id="wishes" class="section">
+    <div class="section-header"><span class="num">06</span><h2>设计期望</h2><span class="line"></span></div>
+    <div class="wish-grid">
+      <div class="wish-card">
+        <div class="wish-emoji">✨</div>
+        <p>花小钱给惊喜<br><span style="font-weight:400;font-size:13px;color:var(--text-tertiary);">布局改动虽小，但设计中有"眼前一亮"</span></p>
+      </div>
+      <div class="wish-card">
+        <div class="wish-emoji">📦</div>
+        <p>做好收纳但不死板<br><span style="font-weight:400;font-size:13px;color:var(--text-tertiary);">不要全屋定制满满柜子</span></p>
+      </div>
+      <div class="wish-card">
+        <div class="wish-emoji">🎨</div>
+        <p>软装灵活更换<br><span style="font-weight:400;font-size:13px;color:var(--text-tertiary);">整体简洁干净，靠软装点睛</span></p>
+      </div>
+      <div class="wish-card">
+        <div class="wish-emoji">🏠</div>
+        <p>温馨 · 舒适 · 干净明亮<br><span style="font-weight:400;font-size:13px;color:var(--text-tertiary);">不拥挤、让人放松的家</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- FULL GALLERY -->
+  <section id="gallery" class="section">
+    <div class="section-header"><span class="num">07</span><h2>全部参考图集（43张）</h2><span class="line"></span></div>
+    <div class="gallery-grid">
+      <img src="ppt_images/slide_04_01.jpeg" alt="slide 04-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_04_02.jpeg" alt="slide 04-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_04_03.jpeg" alt="slide 04-3" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_05_01.jpeg" alt="slide 05-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_05_02.jpeg" alt="slide 05-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_06_01.jpeg" alt="slide 06-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_06_02.jpeg" alt="slide 06-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_07_01.jpeg" alt="slide 07-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_07_02.jpeg" alt="slide 07-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_08_01.jpeg" alt="slide 08-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_08_02.jpeg" alt="slide 08-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_09_01.jpeg" alt="slide 09-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_09_02.jpeg" alt="slide 09-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_10_01.png" alt="slide 10-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_10_02.png" alt="slide 10-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_11_01.jpeg" alt="slide 11-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_11_02.jpeg" alt="slide 11-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_12.jpeg" alt="slide 12" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_18_01.jpeg" alt="slide 18-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_18_02.jpeg" alt="slide 18-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_20_01.jpeg" alt="slide 20-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_20_02.jpeg" alt="slide 20-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_20_03.jpeg" alt="slide 20-3" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_21_01.jpeg" alt="slide 21-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_21_02.jpeg" alt="slide 21-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_21_03.jpeg" alt="slide 21-3" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_23.png" alt="slide 23" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_24_01.jpeg" alt="slide 24-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_24_02.png" alt="slide 24-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_24_03.png" alt="slide 24-3" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_25_01.png" alt="slide 25-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_25_02.png" alt="slide 25-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_25_03.jpeg" alt="slide 25-3" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_26_01.jpeg" alt="slide 26-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_26_02.jpeg" alt="slide 26-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_28.png" alt="slide 28" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_29.jpeg" alt="slide 29" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_31.png" alt="slide 31" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_32_01.jpeg" alt="slide 32-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_32_02.jpeg" alt="slide 32-2" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_34.png" alt="slide 34" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_35_01.jpeg" alt="slide 35-1" loading="lazy" onclick="openLightbox(this)">
+      <img src="ppt_images/slide_35_02.jpeg" alt="slide 35-2" loading="lazy" onclick="openLightbox(this)">
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="stats">
+      <span class="stat">空间数 <strong>8</strong></span>
+      <span class="stat">整体需求 <strong>9</strong> 项</span>
+      <span class="stat">家用电器 <strong>7</strong> 件</span>
+      <span class="stat">参考图 <strong>43</strong> 张</span>
+      <span class="stat">禁区规则 <strong>8</strong> 条</span>
+    </div>
+    <p class="note">装修需求方案 · 极简奶油风 · 2026年6月</p>
+  </div>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="close" onclick="closeLightboxDirect()">✕</button>
+  <button class="nav-btn prev" onclick="event.stopPropagation();navigateLightbox(-1)">‹</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="caption" id="lightbox-caption"></div>
+  <button class="nav-btn next" onclick="event.stopPropagation();navigateLightbox(1)">›</button>
+</div>
+
+<script>
+  // Nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav a');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id)); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => obs.observe(s));
+
+  // Budget bar — stacked segments
+  const segAppliance = document.querySelector('.budget-segment.appliance');
+  const segRenovation = document.querySelector('.budget-segment.renovation');
+  const segRemaining = document.querySelector('.budget-segment.remaining');
+  const barObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      if (segAppliance) segAppliance.style.width = '7.27%';
+      if (segRenovation) segRenovation.style.width = '82.02%';
+      if (segRemaining) segRemaining.style.width = '10.71%';
+    }
+  }, { threshold: 0.5 });
+  if (segAppliance) barObs.observe(segAppliance);
+
+  // Lightbox
+  const allImgs = Array.from(document.querySelectorAll('.img-strip img, .gallery-grid img'));
+  let currentIdx = -1;
+
+  function openLightbox(el) {
+    currentIdx = allImgs.indexOf(el);
+    document.getElementById('lightbox-img').src = el.src;
+    document.getElementById('lightbox-caption').textContent = el.alt || '';
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightboxDirect();
+  }
+
+  function closeLightboxDirect() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+    currentIdx = -1;
+  }
+
+  function navigateLightbox(dir) {
+    if (currentIdx < 0) return;
+    currentIdx = (currentIdx + dir + allImgs.length) % allImgs.length;
+    const el = allImgs[currentIdx];
+    document.getElementById('lightbox-img').src = el.src;
+    document.getElementById('lightbox-caption').textContent = el.alt || '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightboxDirect();
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+</script>
+
+</body>
+</html>
